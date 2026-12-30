@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelas MUET Secara Bersiri — Tingkatan 6 &amp; Diploma</title>
+    <!-- Google Fonts: Playfair Display (Serif klasik) & Inter (Sans-serif mudah dibaca) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldDeep: '#092F23',
+                        emeraldMain: '#0D4232',
+                        emeraldCard: '#114A38',
+                        goldSoft: '#D9B768',
+                        goldLight: '#E6CF95',
+                        creamText: '#F4EFE3',
+                        creamSoft: '#FAF6EC',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Latar Belakang Gradien Hijau Zamrud */
+        body {
+            background: linear-gradient(180deg, #0D4232 0%, #092F23 55%, #0B382A 100%);
+            color: #F4EFE3;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* Bingkai Lengkung Arka Emas */
+        .arch-frame {
+            border: 1.5px solid #D9B768;
+            border-radius: 220px 220px 28px 28px;
+            background: radial-gradient(circle at top, rgba(217, 183, 104, 0.1) 0%, rgba(11, 59, 44, 0) 65%);
+        }
+
+        /* Kesan Hover Lembut untuk Kad */
+        .schedule-row {
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .schedule-row:hover {
+            background-color: rgba(217, 183, 104, 0.08);
+        }
+
+        /* Animasi Kotak Mesej (Toast) */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translate(-50%, 16px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-show {
+            animation: fadeInUp 0.25s ease forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-goldSoft selection:text-emeraldDeep">
+
+    <!-- Navigasi Ringkas Atas -->
+    <nav class="sticky top-0 z-30 bg-emeraldDeep/90 backdrop-blur-md border-b border-goldSoft/20">
+        <div class="max-w-lg mx-auto px-5 py-3 flex items-center justify-between">
+            <a href="#utama" class="font-serif font-bold text-goldSoft text-sm sm:text-base tracking-wide">
+                MUET Bersiri
+            </a>
+            <div class="flex items-center gap-4 text-xs sm:text-sm text-creamText/90">
+                <a href="#jadual" class="hover:text-goldSoft transition">Jadual</a>
+                <a href="#lokasi" class="hover:text-goldSoft transition">Lokasi</a>
+                <a href="#bayaran" class="hover:text-goldSoft transition">Bayaran</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Kandungan Utama (Fokus Mudah Alih & Berpusat) -->
+    <main class="max-w-lg mx-auto px-4 pt-6 pb-20 sm:pt-10">
+
+        <!-- ============================================
+             BAHAGIAN 1: HERO & BINGKAI ARKA KLASIK
+             ============================================ -->
+        <section id="utama" class="arch-frame px-6 pt-12 pb-9 text-center shadow-2xl">
+            <!-- Hiasan Lengkung Emas SVG -->
+            <svg class="mx-auto mb-4" width="128" height="24" viewBox="0 0 128 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M6 21C32 4 96 4 122 21" stroke="#D9B768" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M26 20C45 12 83 12 102 20" stroke="#D9B768" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/>
+                <circle cx="64" cy="5.5" r="2.8" fill="#D9B768"/>
+                <circle cx="46" cy="10" r="1.6" fill="#D9B768"/>
+                <circle cx="82" cy="10" r="1.6" fill="#D9B768"/>
+            </svg>
+
+            <p class="text-[11px] sm:text-xs tracking-[0.14em] uppercase text-goldSoft font-medium mb-3">
+                Program Khas • Tingkatan 6 &amp; Diploma
+            </p>
+
+            <h1 class="font-serif text-4xl sm:text-[2.6rem] font-bold leading-tight text-creamSoft mb-3">
+                Kelas MUET<br>Secara Bersiri
+            </h1>
+
+            <p class="font-serif italic text-goldLight text-base sm:text-lg mb-6">
+                Bersama Miss Faizah, Pensyarah Bahasa Inggeris
+            </p>
+
+            <!-- Garisan Pemisah Tarikh, Bilangan Siri & Masa -->
+            <div class="flex items-center justify-center gap-3 border-y border-goldSoft/45 py-3.5 mb-6">
+                <div class="flex-1 text-xs sm:text-sm text-creamText/90 leading-snug">
+                    Setiap Sabtu<br>Mac 2027
+                </div>
+                <div class="font-serif text-4xl font-bold text-goldSoft px-3 leading-none" aria-label="4 Sesi">
+                    4
+                </div>
+                <div class="flex-1 text-xs sm:text-sm text-creamText/90 leading-snug">
+                    9.00 pagi hingga<br>12.00 tgh hari
+                </div>
+            </div>
+
+            <p class="text-sm text-creamText leading-relaxed mb-7">
+                <strong class="text-goldSoft font-semibold">Format Hibrid:</strong> Bilik Seminar Kota Bharu<br>
+                &amp; Pautan Zoom Secara Langsung
+            </p>
+
+            <!-- Butang Utama: Tempah melalui WhatsApp -->
+            <a id="waMainBtn"
+               href="https://wa.me/601121067428?text=Assalamualaikum%20Dr.%20Hakimah%2C%20saya%20berminat%20untuk%20mendaftar%20Kelas%20MUET%20Secara%20Bersiri%20(Mac%202027)."
+               target="_blank" rel="noopener noreferrer"
+               class="block w-full bg-goldSoft hover:bg-goldLight text-emeraldDeep font-bold text-sm sm:text-base py-3.5 px-6 rounded-full shadow-lg transition transform active:scale-[0.98]">
+                Tempah melalui WhatsApp
+            </a>
+            <p class="text-[11px] text-creamText/65 mt-3">
+                Tempat terhad kepada 30 pelajar setiap sesi.
+            </p>
+        </section>
+
+        <!-- ============================================
+             BAHAGIAN 2: MAKLUMAT PENSYARAH
+             ============================================ -->
+        <section class="mt-10 bg-white/5 border border-goldSoft/30 rounded-2xl p-5 flex items-center gap-4">
+            <div class="w-14 h-14 rounded-full bg-goldSoft text-emeraldDeep font-serif font-bold text-xl flex items-center justify-center shrink-0 shadow-inner">
+                HR
+            </div>
+            <div>
+                <h2 class="font-serif text-lg font-bold text-creamSoft">Miss Faizah</h2>
+                <p class="text-xs text-goldSoft font-medium mb-1">PhD TESL • 4 Tahun Pengalaman MUET</p>
+                <p class="text-xs text-creamText/85 leading-relaxed">
+                    Berpengalaman membimbing ratusan pelajar Tingkatan 6 dan Diploma mencapai Band 4.0 hingga Band 5.0 secara sistematik.
+                </p>
+            </div>
+        </section>
+
+        <!-- ============================================
+             BAHAGIAN 3: JADUAL SIRI & KONTEN
+             ============================================ -->
+        <section id="jadual" class="mt-12 scroll-mt-16">
+            <h2 class="font-serif text-2xl text-goldSoft text-center mb-1">Jadual Siri &amp; Konten</h2>
+            <p class="text-xs text-center text-creamText/75 mb-5">Tekan setiap siri untuk melihat fokus latihan</p>
+
+            <div class="border-t border-goldSoft/25 divide-y divide-goldSoft/25 rounded-xl overflow-hidden bg-white/[0.02]">
+                <!-- Siri 1 -->
+                <button type="button" onclick="toggleDetail('detail1')" class="schedule-row w-full text-left px-4 py-4 flex items-start justify-between gap-3">
+                    <div class="flex gap-4">
+                        <span class="font-semibold text-xs sm:text-sm text-goldSoft min-w-[54px] pt-0.5">Siri 1</span>
+                        <div>
+                            <div class="text-sm sm:text-base font-semibold text-creamSoft">Listening Mastery</div>
+                            <div class="text-xs text-creamText/70 mt-0.5">6 Mac 2027 • 9.00 AM – 12.00 PM</div>
+                        </div>
+                    </div>
+                    <span class="text-goldSoft text-lg leading-none" id="icon-detail1">+</span>
+                </button>
+                <div id="detail1" class="hidden px-4 pb-4 pl-[74px] text-xs text-creamText/85 leading-relaxed bg-black/15">
+                    Fokus kepada teknik menangkap kata kunci, memahami konteks audio peperiksaan, dan mengelakkan perangkap jawapan bahagian 1 hingga 5.
+                </div>
+
+                <!-- Siri 2 -->
+                <button type="button" onclick="toggleDetail('detail2')" class="schedule-row w-full text-left px-4 py-4 flex items-start justify-between gap-3">
+                    <div class="flex gap-4">
+                        <span class="font-semibold text-xs sm:text-sm text-goldSoft min-w-[54px] pt-0.5">Siri 2</span>
+                        <div>
+                            <div class="text-sm sm:text-base font-semibold text-creamSoft">Speaking Confidence</div>
+                            <div class="text-xs text-creamText/70 mt-0.5">13 Mac 2027 • 9.00 AM – 12.00 PM</div>
+                        </div>
+                    </div>
+                    <span class="text-goldSoft text-lg leading-none" id="icon-detail2">+</span>
+                </button>
+                <div id="detail2" class="hidden px-4 pb-4 pl-[74px] text-xs text-creamText/85 leading-relaxed bg-black/15">
+                    Simulasi langsung Task A (individu) dan Task B (perbincangan kumpulan) berserta templat ungkapan akademik yang mudah diingat.
+                </div>
+
+                <!-- Siri 3 -->
+                <button type="button" onclick="toggleDetail('detail3')" class="schedule-row w-full text-left px-4 py-4 flex items-start justify-between gap-3">
+                    <div class="flex gap-4">
+                        <span class="font-semibold text-xs sm:text-sm text-goldSoft min-w-[54px] pt-0.5">Siri 3</span>
+                        <div>
+                            <div class="text-sm sm:text-base font-semibold text-creamSoft">Reading Strategies</div>
+                            <div class="text-xs text-creamText/70 mt-0.5">20 Mac 2027 • 9.00 AM – 12.00 PM</div>
+                        </div>
+                    </div>
+                    <span class="text-goldSoft text-lg leading-none" id="icon-detail3">+</span>
+                </button>
+                <div id="detail3" class="hidden px-4 pb-4 pl-[74px] text-xs text-creamText/85 leading-relaxed bg-black/15">
+                    Latihan imbas pantas (skimming &amp; scanning) untuk petikan panjang, mengurus masa 75 minit dengan cekap, dan analisis soalan inferens.
+                </div>
+
+                <!-- Siri 4 -->
+                <button type="button" onclick="toggleDetail('detail4')" class="schedule-row w-full text-left px-4 py-4 flex items-start justify-between gap-3">
+                    <div class="flex gap-4">
+                        <span class="font-semibold text-xs sm:text-sm text-goldSoft min-w-[54px] pt-0.5">Siri 4</span>
+                        <div>
+                            <div class="text-sm sm:text-base font-semibold text-creamSoft">Writing Excellence</div>
+                            <div class="text-xs text-creamText/70 mt-0.5">27 Mac 2027 • 9.00 AM – 12.00 PM</div>
+                        </div>
+                    </div>
+                    <span class="text-goldSoft text-lg leading-none" id="icon-detail4">+</span>
+                </button>
+                <div id="detail4" class="hidden px-4 pb-4 pl-[74px] text-xs text-creamText/85 leading-relaxed bg-black/15">
+                    Struktur e-mel/surat (Task 1) dan esei berhujah (Task 2) yang padat, disertai semakan contoh karangan pelajar Band 4.5 ke atas.
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             BAHAGIAN 4: TEMPAT & PAUTAN DALAM TALIAN
+             ============================================ -->
+        <section id="lokasi" class="mt-12 scroll-mt-16">
+            <h2 class="font-serif text-2xl text-goldSoft text-center mb-5">Tempat &amp; Pautan Kelas</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Kad Fizikal -->
+                <div class="bg-white/5 border border-goldSoft/30 rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs uppercase tracking-wider text-goldSoft font-semibold mb-1.5">Fizikal (Bersemuka)</div>
+                        <h3 class="font-serif text-lg text-creamSoft mb-2">Bilik Seminar Kota Bharu</h3>
+                        <p class="text-xs text-creamText/80 leading-relaxed mb-4">
+                            Aras 2, Jalan Sultan Yahya Petra, Kota Bharu, Kelantan. Tempat letak kereta percuma disediakan.
+                        </p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Kota+Bharu+Kelantan" target="_blank" rel="noopener noreferrer"
+                       class="text-center text-xs font-semibold py-2.5 px-4 rounded-full border border-goldSoft text-goldSoft hover:bg-goldSoft hover:text-emeraldDeep transition">
+                        Buka Peta Lokasi
+                    </a>
+                </div>
+
+                <!-- Kad Dalam Talian -->
+                <div class="bg-white/5 border border-goldSoft/30 rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs uppercase tracking-wider text-goldSoft font-semibold mb-1.5">Dalam Talian (Live)</div>
+                        <h3 class="font-serif text-lg text-creamSoft mb-2">Zoom Meeting</h3>
+                        <p class="text-xs text-creamText/80 leading-relaxed mb-4">
+                            Pautan Zoom dan rakaman penuh setiap sesi akan diberikan dalam kumpulan WhatsApp selepas pengesahan bayaran.
+                        </p>
+                    </div>
+                    <button type="button" onclick="openZoomInfo()"
+                            class="text-center text-xs font-semibold py-2.5 px-4 rounded-full border border-goldSoft text-goldSoft hover:bg-goldSoft hover:text-emeraldDeep transition">
+                        Semak Akses Pautan
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             BAHAGIAN 5: BAYARAN & YURAN
+             ============================================ -->
+        <section id="bayaran" class="mt-12 scroll-mt-16">
+            <h2 class="font-serif text-2xl text-goldSoft text-center mb-5">Yuran &amp; Cara Bayaran</h2>
+
+            <div class="bg-white/5 border border-goldSoft/40 rounded-2xl p-6 text-center">
+                <p class="text-xs uppercase tracking-[0.14em] text-goldSoft font-medium">Yuran Pakej Penuh</p>
+                <div class="font-serif text-4xl font-bold text-creamSoft my-2">RM180</div>
+                <p class="text-xs text-creamText/80 mb-5">
+                    Termasuk 4 sesi bersiri (12 jam), Nota PDF lengkap, bahan audio Listening &amp; rakaman ulang kaji.
+                </p>
+
+                <!-- Maklumat Akaun Bank -->
+                <div class="bg-emeraldDeep/70 border border-goldSoft/30 rounded-xl p-4 mb-5 text-left">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-xs text-goldSoft font-medium">Maybank</span>
+                        <button type="button" onclick="copyText('553123456789', 'Nombor akaun berjaya disalin!')"
+                                class="text-[11px] font-semibold bg-goldSoft/20 hover:bg-goldSoft hover:text-emeraldDeep text-goldSoft px-3 py-1 rounded-full transition">
+                            Salin Akaun
+                        </button>
+                    </div>
+                    <div class="font-mono text-lg font-bold tracking-wider text-creamSoft">5531 2345 6789</div>
+                    <div class="text-xs text-creamText/75 mt-0.5">Atas nama: Akademi MUET Bersiri</div>
+                </div>
+
+                <!-- Butang Hantar Resit via WhatsApp -->
+                <a href="https://wa.me/60123456789?text=Assalamualaikum%2C%20saya%20telah%20membuat%20bayaran%20RM180%20untuk%20Kelas%20MUET%20Secara%20Bersiri.%20Berikut%20adalah%20resit%20saya."
+                   target="_blank" rel="noopener noreferrer"
+                   class="block w-full bg-goldSoft hover:bg-goldLight text-emeraldDeep font-bold text-sm py-3.5 px-6 rounded-full shadow-md transition">
+                    Tempah melalui WhatsApp
+                </a>
+                <p class="text-[11px] text-creamText/65 mt-3">
+                    Sila lampirkan resit pindahan bank semasa menghantar mesej WhatsApp.
+                </p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-14 pt-6 border-t border-goldSoft/20 text-center text-xs text-creamText/60">
+            <p class="font-serif text-goldSoft/90 text-sm mb-1">Kelas MUET Secara Bersiri</p>
+            <p>© 2027 • Untuk Pelajar Tingkatan 6 &amp; Diploma</p>
+        </footer>
+    </main>
+
+    <!-- Kotak Mesej Modal (Ganti alert) -->
+    <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 px-4">
+        <div class="bg-emeraldDeep border border-goldSoft rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
+            <h3 class="font-serif text-xl text-goldSoft mb-2">Akses Pautan Zoom</h3>
+            <p class="text-xs sm:text-sm text-creamText/90 leading-relaxed mb-5">
+                Pautan kelas Zoom rasmi akan dihantar terus ke WhatsApp anda <strong>24 jam sebelum sesi bermula</strong> setelah pendaftaran disahkan.
+            </p>
+            <button type="button" onclick="closeModal()"
+                    class="w-full bg-goldSoft hover:bg-goldLight text-emeraldDeep font-bold text-sm py-2.5 rounded-full transition">
+                Faham
+            </button>
+        </div>
+    </div>
+
+    <!-- Notifikasi Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-goldSoft text-emeraldDeep text-xs font-bold px-5 py-2.5 rounded-full shadow-xl">
+        Disalin!
+    </div>
+
+    <!-- Skrip Interaksi -->
+    <script>
+        /**
+         * Membuka atau menutup penerangan terperinci setiap Siri Jadual
+         */
+        function toggleDetail(id) {
+            const el = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            if (!el || !icon) return;
+
+            const isHidden = el.classList.contains('hidden');
+            if (isHidden) {
+                el.classList.remove('hidden');
+                icon.textContent = '−';
+            } else {
+                el.classList.add('hidden');
+                icon.textContent = '+';
+            }
+        }
+
+        /**
+         * Menyalin teks ke papan klip menggunakan execCommand (serasi dengan iFrame)
+         */
+        function copyText(text, message) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+
+            try {
+                document.execCommand('copy');
+                showToast(message);
+            } catch (err) {
+                showToast('Gagal menyalin. Sila salin secara manual.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        /**
+         * Memaparkan notifikasi toast sementara
+         */
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('toast-show');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('toast-show');
+            }, 2500);
+        }
+
+        /**
+         * Mengawal modal maklumat pautan Zoom
+         */
+        function openZoomInfo() {
+            const modal = document.getElementById('infoModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('infoModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
